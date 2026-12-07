@@ -225,12 +225,19 @@ function parseSearch(text, query, exclude) {
   return out
 }
 
-// colors.toml -> { up, down } from the theme's ANSI green and red.
+// colors.toml -> { up, down } from the theme's green and red. Omarchy themes
+// name them `green`/`red`; older ones use the ANSI slots `color2`/`color1`.
+function themeColor(text, keys) {
+  for (var i = 0; i < keys.length; i++) {
+    var m = text.match(new RegExp("^\\s*" + keys[i] + "\\s*=\\s*[\"'](#[0-9a-fA-F]{6})[\"']", "m"))
+    if (m) return m[1]
+  }
+  return ""
+}
+
 function trendColors(toml) {
   var text = String(toml || "")
-  var green = text.match(/^\s*color2\s*=\s*["'](#[0-9a-fA-F]{6})["']/m)
-  var red = text.match(/^\s*color1\s*=\s*["'](#[0-9a-fA-F]{6})["']/m)
-  return { up: green ? green[1] : "", down: red ? red[1] : "" }
+  return { up: themeColor(text, ["green", "color2"]), down: themeColor(text, ["red", "color1"]) }
 }
 
 // --- price alerts -----------------------------------------------------------

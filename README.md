@@ -139,7 +139,7 @@ the widget's entry under `bar.layout.<section>` in
 | `symbols`         | array of strings | `["USDBRL", "EURBRL"]` | Up to 3 assets: B3 tickers (`PETR4`), BRL pairs (`EURBRL`) or `IBOV`. An empty list shows a placeholder. |
 | `intervalMinutes` | integer (1–120)  | `5`                    | Minutes between automatic refreshes.                                        |
 | `autoRefresh`     | boolean          | `true`                 | Refresh in the background. When off, prices are fetched only at startup, after saving settings, and on middle-click / Refresh. |
-| `colorizeTrend`   | boolean          | `true`                 | Color arrows with the theme's ANSI green (`color2`) and red (`color1`).      |
+| `colorizeTrend`   | boolean          | `true`                 | Color arrows with the theme's `green` and `red` (or `color2`/`color1`).        |
 | `alertsEnabled`   | boolean          | `false`                | Turn price alerts on.                                                       |
 | `alertSound`      | boolean          | `true`                 | Play the bundled chime with each alert notification.                        |
 | `alerts`          | object           | `{}`                   | Per-asset limits: `{ "SYMBOL": { "above": number\|null, "below": number\|null } }`. Limits for assets not in `symbols` are ignored. |

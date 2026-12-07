@@ -104,6 +104,10 @@ t("trendColors / arrow / clamp", () => {
   assert.strictEqual(c.up, "#66cc33");
   assert.strictEqual(c.down, "#c83730");
   assert.strictEqual(M.trendColors('color2 = "red"').up, "");
+  const named = M.trendColors('red = "#D35F5F"\ngreen = "#FFC107"\ndark_red = "#000000"');
+  assert.strictEqual(named.up, "#FFC107");
+  assert.strictEqual(named.down, "#D35F5F");
+  assert.strictEqual(M.trendColors('green = "#111111"\ncolor2 = "#222222"').up, "#111111");
   assert.strictEqual(M.arrow(1), "▲");
   assert.strictEqual(M.arrow(-1), "▼");
   assert.strictEqual(M.clampInt("99", 1, 60, 5), 60);
